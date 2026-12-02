@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ALBATROSS",
+  "version": "1.0.0",
+  "description": "ALBATROSS — YouTube Retro Control Center. Automatically applies your preferred YouTube settings. 100% local.",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "96": "icons/icon-96.png", "128": "icons/icon-128.png" },
+  "permissions": ["storage"],
+  "host_permissions": ["*://www.youtube.com/*", "*://www.youtube-nocookie.com/embed/*"],
+  "action": {
+    "default_title": "ALBATROSS",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://www.youtube-nocookie.com/embed/*"],
+      "js": ["page.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://www.youtube.com/*", "*://www.youtube-nocookie.com/embed/*"],
+      "js": ["settings.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "albatross@local.personal",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
